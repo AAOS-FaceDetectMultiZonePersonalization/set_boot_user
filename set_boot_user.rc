@@ -1,0 +1,16 @@
+on early-fs
+    # First ensure base mount exists
+    mount ext4 /dev/block/mmcblk0p4 /data noatime,nosuid,nodev,errors=panic wait,check
+    # Then remount with proper permissions
+    mount ext4 /dev/block/mmcblk0p4 /data remount rw,seclabel,atime
+
+service set_boot_user /vendor/bin/set_boot_user
+    class late_start
+    user system
+    group system
+    seclabel u:r:set_boot_user:s0
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start set_boot_user

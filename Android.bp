@@ -1,0 +1,19 @@
+
+android.bp
+--------------
+cc_binary {
+    name: "set_boot_user",
+    srcs: ["set_boot_user.cpp"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-DLOG_TAG=\"SetBootUser\"",
+    ],
+    shared_libs: [
+        "liblog",
+    ],
+    init_rc: ["set_boot_user.rc"],
+    vendor: true,
+
+}
+

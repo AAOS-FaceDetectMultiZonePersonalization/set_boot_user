@@ -1,0 +1,23 @@
+# set_boot_user.te
+type set_boot_user, domain;
+type set_boot_user_exec, exec_type, file_type, vendor_file_type;
+
+# Transition from init
+domain_auto_trans(init, set_boot_user_exec, set_boot_user);
+
+# Required capabilities
+allow set_boot_user self:capability { dac_override dac_read_search fowner fsetid };
+
+# File and directory access
+allow set_boot_user userlist_xml_file:file { read write open getattr setattr };
+allow set_boot_user system_data_file:dir { read write open search getattr };
+allow set_boot_user system_data_file:file { read write open getattr setattr };
+
+# Additional permissions for /data/system (if needed)
+type system_data_root_file, file_type;
+allow set_boot_user system_data_root_file:dir { read write open search };
+
+# Service and binder permissions
+allow set_boot_user service_manager_type:service_manager find;
+allow set_boot_user binder_device:chr_file { read write open ioctl };
+
